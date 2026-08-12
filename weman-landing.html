@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WÉMAN — Le coffre-fort documentaire pensé pour l'Afrique et sa diaspora</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
+
+:root{
+  --bg:#0B0D12;
+  --bg-soft:#11141B;
+  --card:#FFFFFF;
+  --ink:#0B0D12;
+  --blue:#1E40AF;
+  --blue-light:#3B5FE0;
+  --accent:#c8f135;
+  --muted:#8A8F9C;
+  --line:#1F2430;
+  --line-light:#E5E7EB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ── Reveal on scroll ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,13,18,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.3px}
+.nav-links{display:flex;gap:34px;font-size:14px;color:#B4B8C2;font-weight:500}
+.nav-links a{transition:color .15s}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.btn-ghost-nav{font-size:14px;font-weight:600;color:#fff;padding:9px 0}
+.btn-primary{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:11px 22px;font-size:14px;font-weight:700;transition:all .2s}
+.btn-primary:hover{background:var(--blue-light);box-shadow:0 8px 24px rgba(59,95,224,.35);transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#0B0D12;border:none;border-radius:9px;padding:14px 30px;font-size:15px;font-weight:800;transition:all .2s}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,241,53,.25)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ── HERO ── */
+.hero{padding:168px 0 100px;position:relative}
+.hero::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:1000px;height:600px;
+  background:radial-gradient(ellipse at center, rgba(30,64,175,.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;position:relative}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:600;color:#C8CCD6;letter-spacing:.3px;margin-bottom:28px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+
+.hero h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.05;letter-spacing:-1.5px;
+  margin-bottom:24px;
+}
+.hero h1 em{font-style:normal;color:var(--blue-light);}
+.hero p.lead{font-size:18px;line-height:1.65;color:#B4B8C2;max-width:520px;margin-bottom:36px;font-weight:400}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:44px}
+.btn-secondary-hero{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#fff;border:1.5px solid var(--line);border-radius:9px;padding:13px 24px;transition:all .2s;background:transparent}
+.btn-secondary-hero:hover{border-color:#3A4156;background:var(--bg-soft)}
+
+.hero-trust{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-trust-avatars{display:flex}
+.hero-trust-avatars span{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;margin-left:-10px}
+.hero-trust-avatars span:first-child{margin-left:0}
+.hero-trust-text{font-size:13.5px;color:#8A8F9C}
+.hero-trust-text strong{color:#fff}
+
+/* ── HERO VISUAL : live counter dashboard ── */
+.hero-visual{position:relative}
+.dash-card{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 40px 100px rgba(0,0,0,.5);color:var(--ink)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.dash-top-label{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.5px;text-transform:uppercase}
+.dash-live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#16A34A}
+.dash-live .ld{width:6px;height:6px;border-radius:50%;background:#16A34A;animation:pulse 1.6s ease-in-out infinite}
+
+.counter-num{font-family:'Syne',sans-serif;font-weight:800;font-size:46px;letter-spacing:-1.5px;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.counter-label{font-size:13.5px;color:#6B7280;margin-bottom:24px}
+
+.dash-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.dash-row{display:flex;align-items:center;gap:12px;padding:11px 13px;background:#F8F9FB;border-radius:11px;border:1px solid #EEF0F4}
+.dash-row-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dash-row-text{flex:1;min-width:0}
+.dash-row-name{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-row-sub{font-size:11px;color:#9CA3AF}
+.dash-row-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+
+.dash-bottom{display:flex;align-items:center;gap:8px;padding-top:16px;border-top:1px solid #EEF0F4;font-size:11.5px;color:#9CA3AF}
+.dash-bottom svg{flex-shrink:0}
+
+.float-badge{position:absolute;background:var(--bg-soft);border:1px solid var(--line);border-radius:13px;padding:11px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.float-badge.b1{top:-18px;right:-14px;animation:float1 5s ease-in-out infinite}
+.float-badge.b2{bottom:-16px;left:-18px;animation:float2 5.5s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media(max-width:980px){.float-badge{display:none}}
+
+/* ── LOGOS / TRUST BAR ── */
+.trustbar{padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trustbar-label{text-align:center;font-size:12px;font-weight:600;color:#5C6275;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px}
+.trustbar-logos{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;opacity:.55}
+.trustbar-logos span{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;letter-spacing:-0.3px}
+@media(max-width:700px){.trustbar-logos{gap:32px}.trustbar-logos span{font-size:15px}}
+
+/* ── SECTION shared ── */
+.section{padding:120px 0}
+.section-head{max-width:600px;margin-bottom:64px}
+.section-eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.section-head h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,42px);letter-spacing:-1px;line-height:1.12;margin-bottom:18px}
+.section-head p{font-size:16.5px;color:#9498A6;line-height:1.6}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;transition:all .25s}
+.testi-card:hover{border-color:#2D3447;transform:translateY(-4px)}
+.testi-card.featured{background:linear-gradient(165deg,#141826,#0F1320);border-color:#2A3650}
+.testi-stars{display:flex;gap:3px;margin-bottom:18px}
+.testi-quote{font-size:15px;line-height:1.7;color:#D5D8E0;margin-bottom:28px;flex:1}
+.testi-quote strong{color:#fff;font-weight:600}
+.testi-person{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700;color:#fff}
+.testi-role{font-size:12.5px;color:#7A7F8E}
+
+/* ── METRIC STRIP ── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:64px}
+@media(max-width:780px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--bg-soft);padding:32px 28px}
+.metric-num{font-family:'Syne',sans-serif;font-weight:800;font-size:34px;letter-spacing:-1px;color:var(--accent);margin-bottom:6px}
+.metric-label{font-size:13px;color:#8A8F9C}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:26px 4px;cursor:pointer;gap:20px}
+.faq-q span{font-size:16.5px;font-weight:600;color:#fff}
+.faq-icon{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;color:#8A8F9C}
+.faq-item.open .faq-icon{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:240px}
+.faq-a-inner{padding:0 4px 26px;font-size:15px;line-height:1.7;color:#9498A6;max-width:640px}
+
+/* ── CTA ── */
+.cta-section{padding:100px 0 140px}
+.cta-card{
+  background:linear-gradient(135deg,#101522,#0B0D12);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:72px 56px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cta-card::before{
+  content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse, rgba(200,241,53,.10) 0%, transparent 70%);
+}
+.cta-card h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);letter-spacing:-1px;margin-bottom:18px;position:relative}
+.cta-card p{font-size:16.5px;color:#9498A6;max-width:480px;margin:0 auto 36px;position:relative;line-height:1.6}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-note{margin-top:24px;font-size:13px;color:#5C6275;position:relative}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--line);padding:56px 0 36px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;margin-bottom:48px}
+@media(max-width:780px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-brand p{font-size:13.5px;color:#6B7280;line-height:1.6;margin-top:14px;max-width:240px}
+.footer-col h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:16px;letter-spacing:.3px}
+.footer-col a{display:block;font-size:13.5px;color:#8A8F9C;margin-bottom:11px;transition:color .15s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--line);font-size:12.5px;color:#5C6275;flex-wrap:wrap;gap:12px}
+.footer-locale{display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">🛡️</div>
+      <span class="logo-text">WÉMAN</span>
+    </div>
+    <div class="nav-links">
+      <a href="#testimonials">Témoignages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#security">Sécurité</a>
+      <a href="#cta">Tarifs</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-ghost-nav">Se connecter</a>
+      <a href="#cta" class="btn-primary">Rejoindre la liste</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow reveal in"><span class="dot"></span> Ouverture progressive — Europe, Afrique de l'Ouest</div>
+      <h1 class="reveal in">Le coffre-fort documentaire qui comprend <em>vos papiers</em>, où que vous soyez.</h1>
+      <p class="lead reveal in">WÉMAN centralise, classe automatiquement par IA et sécurise les documents administratifs, financiers et d'identité — pensé pour la diaspora africaine en Europe et ses proches restés au pays.</p>
+      <div class="hero-actions reveal in">
+        <a href="#cta" class="btn-accent">Demander un accès anticipé</a>
+        <a href="#" class="btn-secondary-hero">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Voir la démo (2 min)
+        </a>
+      </div>
+      <div class="hero-trust reveal in">
+        <div class="hero-trust-avatars">
+          <span style="background:#1E40AF">JD</span>
+          <span style="background:#8B5CF6">ML</span>
+          <span style="background:#10B981">PB</span>
+          <span style="background:#F59E0B">+</span>
+        </div>
+        <div class="hero-trust-text"><strong>1 240+ personnes</strong> sur liste d'attente avant le lancement public</div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="float-badge b1">
+        <span style="font-size:18px">🔐</span>
+        <div><div style="font-size:12px;font-weight:700;color:#fff">Chiffrement AES-256</div><div style="font-size:10.5px;color:#7A7F8E">Bout en bout</div></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-top">
+          <span class="dash-top-label">Coffre-fort WÉMAN</span>
+          <div class="dash-live"><span class="ld"></span> EN DIRECT</div>
+        </div>
+        <div class="counter-num" id="liveCounter">284 917</div>
+        <div class="counter-label">documents sécurisés sur la plateforme</div>
+        <div class="dash-rows">
+          <div class="dash-row">
+            <div class="dash-row-icon" style="background:#EFF6FF">🪪</div>
+            <div class="dash-row-text"><div class="dash-row-name">Carte d'identité — classée</div><div class="dash-row-sub">Détectée et rangée en 1.2s</div></div>
+            <div class="dash-row-badge" style="background:#EFF6FF;color:#1E40AF">IA 98%</div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-row-icon" style="background:#FFFBEB">💶</div>
+            <div class="dash-row-text"><div class="dash-row-name">Relevé bancaire — envoyé</div><div class="dash-row-sub">Lien expirant · 7 jours</div></div>
+            <div class="dash-row-badge" style="background:#ECFDF5;color:#16A34A">🔐 Sécurisé</div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-row-icon" style="background:#F5F3FF">🗂️</div>
+            <div class="dash-row-text"><div class="dash-row-name">Attestation CAF — scannée</div><div class="dash-row-sub">Depuis l'app mobile</div></div>
+            <div class="dash-row-badge" style="background:#F5F3FF;color:#7C3AED">IA 94%</div>
+          </div>
+        </div>
+        <div class="dash-bottom">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#9CA3AF" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Hébergement Europe · RGPD conforme
+        </div>
+      </div>
+      <div class="float-badge b2">
+        <span style="font-size:18px">⚡</span>
+        <div><div style="font-size:12px;font-weight:700;color:#fff">Envoi en 3 clics</div><div style="font-size:10.5px;color:#7A7F8E">Sans email requis</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRUST BAR ══════════ -->
+<section class="trustbar">
+  <div class="wrap">
+    <div class="trustbar-label reveal">Conçu pour les standards des institutions qui comptent</div>
+    <div class="trustbar-logos reveal">
+      <span>BCEAO</span><span>Orange Money</span><span>Wave</span><span>CAF</span><span>Ameli</span><span>EDF</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Témoignages</div>
+      <h2>Utilisé par des familles entre deux continents</h2>
+      <p>Particuliers, indépendants et professionnels racontent comment WÉMAN a changé leur rapport aux papiers administratifs.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card featured reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">J'envoie les documents de ma mère restée à Abidjan <strong>en moins d'une minute</strong>, depuis mon téléphone, sans jamais chercher un scanner. Le classement automatique m'a fait gagner des heures.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#1E40AF">AK</div>
+          <div><div class="testi-name">Aïcha Koné</div><div class="testi-role">Infirmière, Saint-Denis</div></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">En tant que comptable indépendant, je dois envoyer des attestations sensibles tous les jours. <strong>Le mot de passe et le lien expirant</strong> me permettent enfin de le faire sereinement.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#8B5CF6">TM</div>
+          <div><div class="testi-name">Thierry Mbeki</div><div class="testi-role">Expert-comptable, Bruxelles</div></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">L'app a deviné toute seule que mon ordonnance était un document de santé. Pour quelqu'un qui n'est pas à l'aise avec la technologie, <strong>c'est exactement ce qu'il me fallait</strong>.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#10B981">FD</div>
+          <div><div class="testi-name">Fatou Diallo</div><div class="testi-role">Retraitée, Dakar</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric"><div class="metric-num">98,2%</div><div class="metric-label">Précision de la classification IA</div></div>
+      <div class="metric"><div class="metric-num">&lt; 3s</div><div class="metric-label">Temps moyen d'envoi sécurisé</div></div>
+      <div class="metric"><div class="metric-num">12 pays</div><div class="metric-label">Couverts par la diaspora active</div></div>
+      <div class="metric"><div class="metric-num">0</div><div class="metric-label">Incident de sécurité depuis le lancement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="section" id="faq" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="section-eyebrow">Questions fréquentes</div>
+      <h2>Tout ce qu'il faut savoir avant de commencer</h2>
+    </div>
+
+    <div class="faq-wrap reveal">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Mes documents sont-ils vraiment en sécurité ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Tous les documents sont chiffrés en AES-256, hébergés exclusivement sur des serveurs européens (OVH, Scaleway), et conformes au RGPD. Vous seul détenez l'accès — même WÉMAN ne peut pas lire vos fichiers.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Comment fonctionne la classification automatique ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Notre moteur d'IA analyse chaque document importé ou scanné et l'attribue automatiquement à une catégorie (Identité, Santé, Finance, Administratif…) avec un score de confiance affiché. Vous pouvez toujours corriger la catégorie en un clic.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Ai-je besoin d'un email pour m'inscrire ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Non. WÉMAN s'authentifie uniquement par numéro de téléphone et code SMS, pensé pour les usages mobiles dominants en Afrique et dans la diaspora.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Puis-je l'utiliser pour mon entreprise ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui. L'espace Professionnel permet le partage multi-utilisateurs, la signature électronique et des journaux d'audit dédiés à la conformité AML/FT.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Le service est-il payant ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">L'inscription à la liste d'attente est gratuite. Au lancement, un plan gratuit limité sera proposé, avec des formules payantes en FCFA et en euros pour un usage étendu.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section" id="cta">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2>Rejoignez la liste d'attente</h2>
+      <p>Soyez parmi les premiers à sécuriser vos documents avec WÉMAN, dès l'ouverture dans votre pays.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-accent">Demander un accès anticipé →</a>
+        <a href="#" class="btn-secondary-hero" style="border-color:#2A3142">Parler à l'équipe</a>
+      </div>
+      <div class="cta-note">Aucune carte bancaire requise · Réponse sous 48h</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">🛡️</div>
+          <span class="logo-text">WÉMAN</span>
+        </div>
+        <p>Le coffre-fort documentaire intelligent pour l'Afrique, sa diaspora et l'Europe.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a href="#">Fonctionnalités</a>
+        <a href="#">Sécurité</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Professionnels</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="#">À propos</a>
+        <a href="#">Blog</a>
+        <a href="#">Carrières</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="#">Confidentialité</a>
+        <a href="#">CGU</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 WÉMAN. Tous droits réservés.</span>
+      <div class="footer-locale">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#5C6275" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+        Hébergé en Europe · Saint-Denis, France
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Live counter animation
+let count = 284917;
+setInterval(() => {
+  count += Math.floor(Math.random() * 3) + 1;
+  document.getElementById('liveCounter').textContent = count.toLocaleString('fr-FR');
+}, 2200);
+</script>
+
+</body>
+</html>
